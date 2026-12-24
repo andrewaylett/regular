@@ -2,8 +2,6 @@ use std::fmt::Debug;
 
 use itertools::Itertools;
 
-trait ClonableStringIterator: Iterator + Clone {}
-
 pub(crate) trait Expression: Debug {
     fn example(&self) -> String;
     fn enumerate(&self) -> Box<dyn Iterator<Item = String> + '_>;
@@ -42,7 +40,7 @@ impl Expression for ControlFlow {
     }
 
     fn enumerate(&self) -> Box<dyn Iterator<Item = String> + '_> {
-        return match self {
+        match self {
             ControlFlow::Alternate(v) => Box::new(v.iter().flat_map(|e| e.enumerate())),
             ControlFlow::Optional(e) => Box::new(e.enumerate().chain(["".to_string()])),
             ControlFlow::Star(e) => Box::new(
@@ -61,6 +59,6 @@ impl Expression for ControlFlow {
                     )
                 },
             ),
-        };
+        }
     }
 }
