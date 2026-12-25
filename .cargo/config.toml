@@ -1,0 +1,4 @@
+# Prefer dependency versions that build on `rust-version`, so that lock file
+# maintenance does not break the MSRV build.
+[resolver]
+incompatible-rust-versions = "fallback"
