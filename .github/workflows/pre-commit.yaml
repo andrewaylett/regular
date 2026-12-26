@@ -19,7 +19,7 @@ jobs:
           override: true
           components: rustfmt, clippy
 
-      - uses: actions/cache@6f8efc29b200d32929f49075959781ed54ec270c # v3
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         id: cache-pre-commit
         with:
           path: |
