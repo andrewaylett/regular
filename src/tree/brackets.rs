@@ -16,7 +16,7 @@ enum StartEnd {
 }
 
 #[derive(Debug, Error)]
-#[error("{0} is not a bracket at position {}", .0.position())]
+#[error("{0} is not a bracket at position {position}", position = .0.position())]
 pub(crate) struct BracketError(Token);
 
 struct BracketType(Bracket, StartEnd);
